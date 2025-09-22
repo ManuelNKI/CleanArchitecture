@@ -37,8 +37,8 @@ export class AuthDatasourceImple implements AuthDatasource {
             return UserMapper.userEntityFromObject(user);
 
         } catch (error) {
-            if (error instanceof Error) {
-                throw new Error(error.message);
+            if (error instanceof CustomError) {
+                throw error;
             }
             throw CustomError.internalServer();
         }
