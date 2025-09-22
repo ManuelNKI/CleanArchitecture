@@ -1,3 +1,4 @@
+import { UserModel } from "../../data/mongodb";
 import { AuthDatasource, CustomError, RegisterUserDto, UserEntity } from "../../domain";
 
 
@@ -9,18 +10,28 @@ export class AuthDatasourceImple implements AuthDatasource {
         try {
 
             // 1. verificar si el correo existe
+            const exist = await UserModel.findOne({ email: email });
+            if (exist) throw CustomError.badRequest('User already exists');
 
-            //2. encriptar la contrasena
+            const user = await UserModel.create({
+                name: name,
+                email: email,
+                password: password,
+            });
 
-            //3. mapear la respuesta a nuestra entidad
+            //2. Hash de contraseña
 
+            await user.save();
+
+            //3. Mapear la respuesta a nuestra entidad
+
+            // Todo: falta un mapper
             return new UserEntity(
-                '1',
+                user.id,
                 name,
                 email,
                 password,
-                ['USER'],
-                'no-image'
+                user.roles,
             );
 
         } catch (error) {

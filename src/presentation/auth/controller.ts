@@ -23,7 +23,8 @@ export class AuthController {
             return res.status(400).json({ error });
         }
 
-        this.authRepository.register(registerUserDto!).then(user => res.json(user))
+        this.authRepository.register(registerUserDto!)
+            .then(user => res.json(user))
             .catch(error => res.status(500).json(error))
 
     }
