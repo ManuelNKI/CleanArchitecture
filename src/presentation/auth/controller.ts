@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { AuthRepository, RegisterUserDto } from "../../domain";
+import { AuthRepository, CustomError, RegisterUserDto } from "../../domain";
 
 
 
@@ -10,10 +10,17 @@ export class AuthController {
     //la creación de objetos de su uso, lo que facilita la
     //mantenibilidad y escalabilidad del código.
     constructor(
-
         private readonly authRepository: AuthRepository,
-
     ) { }
+
+    private handleError = ( error: unknown, res: Response ) => {
+        if ( error instanceof CustomError ) {
+            return res.status(error.statusCode).json({ error: error.message });
+        }
+
+        console.log(error);
+        return res.status(500).json({error: 'Internal server error'});
+    }
 
     //explicacion: res es la respuesta que se le da al cliente y req es la peticion que hace el cliente
     registerUser = (req: Request, res: Response) => {
@@ -25,7 +32,7 @@ export class AuthController {
 
         this.authRepository.register(registerUserDto!)
             .then(user => res.json(user))
-            .catch(error => res.status(500).json(error))
+            .catch(error => this.handleError(error, res));
 
     }
 

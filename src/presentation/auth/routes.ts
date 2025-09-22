@@ -10,13 +10,13 @@ export class AuthRoutes {
 
         const datasource = new AuthDatasourceImple();
 
-        //a qui se crea la instancia del repositorio
+        //aquí se crea la instancia del repositorio
         const authRepository = new AuthRepositoryImpl(datasource);
 
-        // a qui se inyecta la dependencia
+        // aquí se inyecta la dependencia
         const controller = new AuthController(authRepository);
 
-        //a qui se definen las rutas
+        //aquí se definen las rutas
         //cuando se manda una serie de argumentos se puede oviar y solo manda por referencia la funcion
         router.post('/login', controller.loginUser);
 
