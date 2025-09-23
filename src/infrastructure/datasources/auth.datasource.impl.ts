@@ -1,6 +1,6 @@
 import { BcryptAdapter } from "../../config";
 import { UserModel } from "../../data/mongodb";
-import { AuthDatasource, CustomError, RegisterUserDto, UserEntity } from "../../domain";
+import { AuthDatasource, CustomError, LoginUserDto, RegisterUserDto, UserEntity } from "../../domain";
 import { UserMapper } from "../mappers/user.mapper";
 
 type HashFunction = ( password: string ) => string;
@@ -12,6 +12,24 @@ export class AuthDatasourceImple implements AuthDatasource {
         private readonly hashPassword: HashFunction = BcryptAdapter.hash,
         private readonly comparePassword: CompareFunction = BcryptAdapter.compare,
     ) {}
+
+    async login(loginUserDto: LoginUserDto): Promise<UserEntity> {
+        const {email, password} = loginUserDto;
+
+        try {
+            const user = await UserModel.findOne({email: email});
+            if (!user) throw CustomError.badRequest('User does not exits - email');
+
+            const isMatching = this.comparePassword(password, user.password);
+            if (!isMatching) throw CustomError.badRequest('Password is not valid');
+
+            return UserMapper.userEntityFromObject(user);
+
+        } catch (error) {
+            console.log(error);
+            throw CustomError.internalServer();
+        }
+    }
 
     async register(registerUserDto: RegisterUserDto): Promise<UserEntity> {
         const { name, email, password } = registerUserDto;
