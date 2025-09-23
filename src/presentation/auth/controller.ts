@@ -51,7 +51,7 @@ export class AuthController {
         .then(users => {
             res.json({
                 //users,
-                    token: (req as any).token
+                user: (req as any).user
             })
         })
         .catch(() => res.status(500).json({ error: 'Internal server error' }));

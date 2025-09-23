@@ -1,5 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import { JwtAdapter } from "../../config";
+import { UserModel } from "../../data/mongodb";
 
 
 export class AuthMiddleware {
@@ -15,12 +16,13 @@ export class AuthMiddleware {
   const token = (parts.length > 1 ? parts[1] : '') || '';
 
     try {
-      const payload = await JwtAdapter.validateToken(token);
+      const payload = await JwtAdapter.validateToken<{ id: string }>(token);
       if (!payload) return res.status(401).json({ error: 'Invalid or expired token' });
 
-      // No usar req.body en GET (puede ser undefined). Anexamos propiedades al objeto req
-      (req as any).token = token;
-      (req as any).payload = payload;
+      const user = await UserModel.findById(payload.id);
+      if (!user) return res.status(401).json({ error: 'Invalid token - User not found' });
+
+      (req as any).user = user;
 
       next();
     } catch (error) {
