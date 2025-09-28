@@ -49,10 +49,10 @@ export class AuthController {
   };
 
   getUsers = (req: Request, res: Response) => {
-    // Este endpoint antes consultaba Mongo. Como ahora usamos MSSQL y no hay listado,
-    // devolvemos simplemente el usuario autenticado para mantener compatibilidad.
+    // Devuelve la información del usuario autenticado inyectada por el middleware.
     try {
-      return res.json({ user: (req as any).user });
+      const user = (req as any).user;
+      return res.json({ user });
     } catch (error) {
       return res.status(500).json({ error: "Internal server error" });
     }

@@ -1,6 +1,8 @@
 import { NextFunction, Request, Response } from "express";
 import { JwtAdapter } from "../../config";
-import { UserModel } from "../../data/mongodb";
+import { MssqlConnection } from "../../data/mssql/mssql-database";
+import { UserMapper } from "../../infrastructure";
+import { MssqlUserRecord } from "../../data/mssql";
 
 
 export class AuthMiddleware {
@@ -19,10 +21,19 @@ export class AuthMiddleware {
       const payload = await JwtAdapter.validateToken<{ id: string }>(token);
       if (!payload) return res.status(401).json({ error: 'Invalid or expired token' });
 
-      const user = await UserModel.findById(payload.id);
-      if (!user) return res.status(401).json({ error: 'Invalid token - User not found' });
+      // Obtener usuario desde MSSQL por id numérico
+      const userRecords = await MssqlConnection.query<MssqlUserRecord>(
+        `SELECT * FROM Users WHERE id = @id AND is_active = 1`,
+        { id: Number(payload.id) }
+      );
+      const dbUser = userRecords[0];
+      if (!dbUser) return res.status(401).json({ error: 'Invalid token - User not found' });
 
-      (req as any).user = user;
+      // Mapear a entidad y sanitizar (no exponer password)
+      const userEntity = UserMapper.userEntityFromObject(dbUser);
+      const { password, ...safeUser } = userEntity as any;
+
+      (req as any).user = safeUser;
 
       next();
     } catch (error) {
