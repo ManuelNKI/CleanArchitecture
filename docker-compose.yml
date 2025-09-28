@@ -1,13 +1,26 @@
 version: '3.8'
 
 services:
-  mongo-bd:
-    image: mongo:6.0.6
-    restart: always
+  # Base de Datos: SQL Server 2022
+  mssql-server:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: mssql-server
+    # Asegúrate de que las credenciales sean las que usarás en tu aplicación
     environment:
-      MONGO_INITDB_ROOT_USERNAME: mongo-user
-      MONGO_INITDB_ROOT_PASSWORD: "123456"
-    volumes:
-      - ./mongo:/data/db
+      # Contraseña fuerte requerida. ¡Cámbiala por una más segura para producción!
+      MSSQL_SA_PASSWORD: "MY_STRONG_PASSWORD123!" 
+      ACCEPT_EULA: "Y"
+      # Versión de licencia: Developer es ideal para desarrollo/pruebas
+      MSSQL_PID: "Developer" 
     ports:
-      - "27017:27017"
+      # Puerto estándar de SQL Server
+      - "1433:1433" 
+    # Persistencia de datos: Importante para no perder la BD al detener el contenedor
+    volumes:
+      - mssql_data:/var/opt/mssql 
+    restart: always # Asegura que se reinicie si falla o al iniciar Docker
+    
+# Definición de volúmenes para persistencia
+volumes:
+  mssql_data:
+    # Volumen nombrado para almacenar los datos de la base de datos de SQL Server
