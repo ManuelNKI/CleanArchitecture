@@ -86,8 +86,10 @@ export class MssqlConnection {
       }
     }
 
-    const result: IResult<T> = await request.query(queryText);
-    return result.recordset;
+  const result: IResult<T> = await request.query(queryText);
+  // Algunas operaciones (INSERT/UPDATE/DELETE) pueden no devolver recordset
+  // a menos que se use OUTPUT. Aseguramos que siempre devolvemos un array.
+  return (result.recordset ?? []) as T[];
   }
 
   /** Lógica para crear las tablas necesarias (solo la tabla de Usuarios para el autenticador). */

@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { AuthController } from "./controller";
-import { AuthDatasourceImple, AuthRepositoryImpl } from "../../infrastructure";
+import { AuthRepositoryImpl, MssqlAuthDatasourceImpl } from "../../infrastructure";
 import { AuthMiddleware } from "../middlewares/auth.middleware";
 
 
@@ -9,7 +9,8 @@ export class AuthRoutes {
     static get routes(): Router {
         const router = Router();
 
-        const datasource = new AuthDatasourceImple();
+    // Usar la implementación de MSSQL en lugar de la de Mongo
+    const datasource = new MssqlAuthDatasourceImpl();
 
         //aquí se crea la instancia del repositorio
         const authRepository = new AuthRepositoryImpl(datasource);

@@ -8,7 +8,6 @@ import {
   RegisterUserDto,
 } from "../../domain";
 import { JwtAdapter } from "../../config";
-import { UserModel } from "../../data/mongodb";
 
 export class AuthController {
   //inyeccion de dependencias es
@@ -50,13 +49,12 @@ export class AuthController {
   };
 
   getUsers = (req: Request, res: Response) => {
-    UserModel.find()
-      .then((users) => {
-        res.json({
-          //users,
-          user: (req as any).user,
-        });
-      })
-      .catch(() => res.status(500).json({ error: "Internal server error" }));
+    // Este endpoint antes consultaba Mongo. Como ahora usamos MSSQL y no hay listado,
+    // devolvemos simplemente el usuario autenticado para mantener compatibilidad.
+    try {
+      return res.json({ user: (req as any).user });
+    } catch (error) {
+      return res.status(500).json({ error: "Internal server error" });
+    }
   };
 }
