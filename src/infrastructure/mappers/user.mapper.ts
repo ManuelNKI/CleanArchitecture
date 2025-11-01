@@ -4,12 +4,12 @@ export class UserMapper {
     static userEntityFromObject(object: { [key: string]: any }): UserEntity {
         // 1. Desestructuración de campos
         const { 
-            id,       // ✅ MSSQL usa 'id' (numérico)
-            _id,      // 🛑 MongoDB usa '_id' (ya no lo usaremos)
+            id,       
+            _id,      
             name, 
             email, 
             password, 
-            roles     // ⚠️ Este campo necesita un manejo especial
+            roles    
         } = object;
 
         // 2. Validación y manejo de ID
