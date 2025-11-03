@@ -2,6 +2,7 @@ import { Router } from "express";
 import { AuthController } from "./controller";
 import { AuthDatasourceImple, AuthRepositoryImpl } from "../../infrastructure";
 import { AuthMiddleware } from "../middlewares/auth.middleware";
+import path from "path";
 
 
 export class AuthRoutes {
@@ -17,7 +18,16 @@ export class AuthRoutes {
         // aquí se inyecta la dependencia
         const controller = new AuthController(authRepository);
 
-        //aquí se definen las rutas
+        //aquí se definen las rutas para servir las vistas HTML
+        router.get('/login', (req, res) => {
+            res.sendFile(path.join(__dirname, '../views/login.html'));
+        });
+        
+        router.get('/register', (req, res) => {
+            res.sendFile(path.join(__dirname, '../views/register.html'));
+        });
+
+        //aquí se definen las rutas de la API
         //cuando se manda una serie de argumentos se puede oviar y solo manda por referencia la funcion
         router.post('/login', controller.loginUser);
         router.post('/register', controller.registerUser);

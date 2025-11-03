@@ -9,7 +9,7 @@ import { Server } from "./presentation/server";
 })()
 
 async function main() {
-    await MongoDatabase.connect({
+    await MongoDatabase.getInstance().connect({
         dbName: envs.MONGO_DB_NAME,
         mongoUrl: envs.MONGO_URL
     });

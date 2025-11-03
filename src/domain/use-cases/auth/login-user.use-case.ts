@@ -1,6 +1,5 @@
 import { SignOptions } from "jsonwebtoken";
 import { JwtAdapter } from "../../../config";
-import { RegisterUserDto } from "../../dtos/auth/register-user.dtos";
 import { CustomError } from "../../errors/custom.error";
 import { AuthRepository } from "../../repositories/auth.repository";
 import { LoginUserDto } from "../../dtos/auth/login-user.dtos";

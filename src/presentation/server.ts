@@ -30,6 +30,68 @@ export class Server {
 
         this.app.use(express.urlencoded({ extended: true }));
 
+        //ruta de inicio
+        this.app.get('/', (req, res) => {
+            res.send(`
+                <!DOCTYPE html>
+                <html lang="es">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Clean Architecture API</title>
+                    <style>
+                        * { margin: 0; padding: 0; box-sizing: border-box; }
+                        body {
+                            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                            min-height: 100vh;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            padding: 20px;
+                        }
+                        .container {
+                            background: white;
+                            border-radius: 20px;
+                            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                            padding: 40px;
+                            max-width: 500px;
+                            text-align: center;
+                        }
+                        h1 { color: #333; margin-bottom: 20px; font-size: 32px; }
+                        p { color: #666; margin-bottom: 30px; line-height: 1.6; }
+                        .btn-group { display: flex; gap: 15px; justify-content: center; }
+                        .btn {
+                            padding: 12px 30px;
+                            border-radius: 10px;
+                            text-decoration: none;
+                            font-weight: 600;
+                            transition: transform 0.2s ease;
+                        }
+                        .btn:hover { transform: translateY(-2px); }
+                        .btn-primary {
+                            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                            color: white;
+                        }
+                        .btn-secondary {
+                            background: #f0f0f0;
+                            color: #333;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="container">
+                        <h1>🚀 Clean Architecture API</h1>
+                        <p>Bienvenido a la API construida con Clean Architecture, TypeScript y MongoDB</p>
+                        <div class="btn-group">
+                            <a href="/api/auth/login" class="btn btn-primary">Iniciar Sesión</a>
+                            <a href="/api/auth/register" class="btn btn-secondary">Registrarse</a>
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `);
+        });
 
         //usar las rutas definidas
         this.app.use(this.routes);
