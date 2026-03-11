@@ -38,7 +38,7 @@ export class Server {
                 <head>
                     <meta charset="UTF-8">
                     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                    <title>Clean Architecture API</title>
+                    <title>Clean Architecture</title>
                     <style>
                         * { margin: 0; padding: 0; box-sizing: border-box; }
                         body {
@@ -81,8 +81,7 @@ export class Server {
                 </head>
                 <body>
                     <div class="container">
-                        <h1>🚀 Clean Architecture API</h1>
-                        <p>Bienvenido a la API construida con Clean Architecture, TypeScript y MongoDB</p>
+                        <h1>Login y Register con Clean Architecture</h1>
                         <div class="btn-group">
                             <a href="/api/auth/login" class="btn btn-primary">Iniciar Sesión</a>
                             <a href="/api/auth/register" class="btn btn-secondary">Registrarse</a>

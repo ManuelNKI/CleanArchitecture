@@ -31,6 +31,8 @@ export class AuthRoutes {
         //cuando se manda una serie de argumentos se puede oviar y solo manda por referencia la funcion
         router.post('/login', controller.loginUser);
         router.post('/register', controller.registerUser);
+        router.get('/session', controller.getSession); // Obtener info de sesión del Singleton
+        router.post('/logout', controller.logout); // Limpiar sesión del Singleton
         router.get('/', [AuthMiddleware.validateJWT], controller.getUsers);
 
         return router;

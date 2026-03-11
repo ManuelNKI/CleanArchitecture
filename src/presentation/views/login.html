@@ -216,7 +216,7 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>🔐 Bienvenido</h1>
+            <h1>Bienvenido</h1>
             <p>Inicia sesión en tu cuenta</p>
         </div>
         
@@ -252,10 +252,10 @@
             </form>
 
             <div class="user-info" id="userInfo">
-                <h3>✅ Sesión Iniciada</h3>
+                <h3>Sesión Iniciada</h3>
                 <p><strong>Nombre:</strong> <span id="userName"></span></p>
                 <p><strong>Email:</strong> <span id="userEmail"></span></p>
-                <p><strong>Token:</strong> <span id="userToken" style="font-size: 12px; word-break: break-all;"></span></p>
+                <!--<p><strong>Token:</strong> <span id="userToken" style="font-size: 12px; word-break: break-all;"></span></p>-->
                 <button class="btn-logout" id="logoutBtn">Cerrar Sesión</button>
             </div>
 
@@ -308,7 +308,7 @@
             userInfo.style.display = 'block';
             document.getElementById('userName').textContent = user.name;
             document.getElementById('userEmail').textContent = user.email;
-            document.getElementById('userToken').textContent = token.substring(0, 50) + '...';
+            //document.getElementById('userToken').textContent = token.substring(0, 50) + '...';
         }
 
         function hideUserInfo() {

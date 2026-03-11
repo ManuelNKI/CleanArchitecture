@@ -3,6 +3,7 @@ import { JwtAdapter } from "../../../config";
 import { CustomError } from "../../errors/custom.error";
 import { AuthRepository } from "../../repositories/auth.repository";
 import { LoginUserDto } from "../../dtos/auth/login-user.dtos";
+import { SessionManager } from "../../session/session-manager";
 
 interface UserToken {
   token: string;
@@ -29,6 +30,10 @@ export class LoginUser implements LoginUserUseCase {
   ) {}
 
   async execute(loginUserDto: LoginUserDto): Promise<UserToken> {
+    // Store credentials in session using Singleton
+    const sessionManager = SessionManager.getInstance();
+    sessionManager.setCredentials(loginUserDto.email, loginUserDto.password);
+
     // Login user
     const user = await this.authRepository.login(loginUserDto);
     // Token

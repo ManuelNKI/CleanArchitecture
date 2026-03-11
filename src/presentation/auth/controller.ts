@@ -6,6 +6,8 @@ import {
   LoginUserDto,
   RegisterUser,
   RegisterUserDto,
+  GetSession,
+  ClearSession,
 } from "../../domain";
 import { JwtAdapter } from "../../config";
 import { UserModel } from "../../data/mongodb";
@@ -47,6 +49,26 @@ export class AuthController {
       .execute(loginUserDto!)
       .then((data) => res.json(data))
       .catch((error) => this.handleError(error, res));
+  };
+
+  // Obtener información de la sesión actual (Singleton)
+  getSession = (req: Request, res: Response) => {
+    try {
+      const sessionInfo = new GetSession().execute();
+      res.json(sessionInfo);
+    } catch (error) {
+      this.handleError(error, res);
+    }
+  };
+
+  // Cerrar sesión y limpiar credenciales del Singleton
+  logout = (req: Request, res: Response) => {
+    try {
+      new ClearSession().execute();
+      res.json({ message: "Session cleared successfully" });
+    } catch (error) {
+      this.handleError(error, res);
+    }
   };
 
   getUsers = (req: Request, res: Response) => {
